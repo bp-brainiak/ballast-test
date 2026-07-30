@@ -1,0 +1,146 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.lib
+*.ncb
+*.sdf
+*.ipch
+*.aps
+*.opensdf
+*.opendb
+
+## Visual Studio / VS Code
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.pubxml
+*.publishsettings
+
+## ReSharper / Rider / IDEA
+_ReSharper*/
+_ReSharper.Caches/
+*.[Rr]e[Ss]harper
+*.DotSettings
+*.DotSettings.user
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+*.rider/
+*.userprefs
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+## JetBrains IDEA (IntelliJ / Android Studio / plugin de .NET)
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.xml
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/dbnavigator.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+.idea/**/modules.xml
+.idea/**/projectSettingsUpdater.xml
+.idea/**/modules
+*.iws
+*.iml
+*.ipr
+out/
+
+## Rider / IDEA local config
+.idea/.idea*/
+.idea/.name
+.idea/encodings.xml
+.idea/misc.xml
+.idea/vcs.xml
+
+## NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## .NET Aspire
+manifest.json
+*.manifest.json
+aspire-manifest.json
+.secrets/
+secrets.json
+**/appsettings.Local.json
+**/appSettings.local.json
+**/appsettings.Development.json
+
+## Logs
+*.log
+logs/
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+## Test & coverage
+TestResults/
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+CoverageReport/
+coverage*
+
+## OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+## Docker / container outputs
+.dockerignore.local
+*.container
+
+## Local tools / env
+.env
+.env.local
+.env.*.local

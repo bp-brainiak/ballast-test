@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BallastTest.ApiService/BallastTest.ApiService.csproj" />
+  <Project Path="BallastTest.AppHost/BallastTest.AppHost.csproj" />
+  <Project Path="BallastTest.ServiceDefaults/BallastTest.ServiceDefaults.csproj" />
+</Solution>
