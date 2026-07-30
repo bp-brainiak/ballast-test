@@ -31,4 +31,16 @@ public sealed class BallastRecord : AggregateRoot
     {
         RaiseDomainEvent(new BallastRecordCreated(Id.Value, ContactEmail, RecordedAt));
     }
+
+    public Result UpdateRange(ValueRange range)
+    {
+        Range = range;
+        return Result.Success();
+    }
+
+    public Result UpdateEmail(EmailAddress? email)
+    {
+        ContactEmail = email;
+        return Result.Success();
+    }
 }

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(taskkill /F /IM BallastTest.ApiService.exe)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(dotnet build *)",
+      "PowerShell(dotnet nuget locals *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet restore *)"
+    ]
+  }
+}

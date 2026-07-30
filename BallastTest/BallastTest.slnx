@@ -6,11 +6,13 @@
     <Project Path="BallastTest.Infrastructure.Tests/BallastTest.Infrastructure.Tests.csproj" />
     <Project Path="BallastTest.IntegrationTests/BallastTest.IntegrationTests.csproj" />
   </Folder>
-  <Project Path="BallastTest.ApiService/BallastTest.ApiService.csproj" />
+  <Folder Name="/WebAPI/">
+    <Project Path="BallastTest.ApiService/BallastTest.ApiService.csproj" />
+    <Project Path="BallastTest.Application/BallastTest.Application.csproj" />
+    <Project Path="BallastTest.Contracts/BallastTest.Contracts.csproj" />
+    <Project Path="BallastTest.Domain/BallastTest.Domain.csproj" />
+    <Project Path="BallastTest.Infrastructure/BallastTest.Infrastructure.csproj" />
+    <Project Path="BallastTest.ServiceDefaults/BallastTest.ServiceDefaults.csproj" />
+  </Folder>
   <Project Path="BallastTest.AppHost/BallastTest.AppHost.csproj" />
-  <Project Path="BallastTest.Application/BallastTest.Application.csproj" />
-  <Project Path="BallastTest.Contracts/BallastTest.Contracts.csproj" />
-  <Project Path="BallastTest.Domain/BallastTest.Domain.csproj" />
-  <Project Path="BallastTest.Infrastructure/BallastTest.Infrastructure.csproj" />
-  <Project Path="BallastTest.ServiceDefaults/BallastTest.ServiceDefaults.csproj" />
 </Solution>

@@ -1,0 +1,134 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { MatDialog } from '@angular/material/dialog';
+import { BallastList } from './ballast-list';
+import { BallastRecord } from '../models/ballast-record';
+
+const mockDialogRef = {
+  afterClosed: vi.fn().mockReturnValue({ subscribe: vi.fn() }),
+};
+
+const mockDialog = {
+  open: vi.fn().mockReturnValue(mockDialogRef),
+};
+
+describe('BallastList', () => {
+  let httpMock: HttpTestingController;
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    await TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: MatDialog, useValue: mockDialog },
+      ],
+    })
+      .overrideComponent(BallastList, {
+        set: {
+          template: '',
+          templateUrl: undefined,
+          styleUrl: undefined,
+          imports: [],
+        },
+      })
+      .compileComponents();
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  it('should create', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should show loading initially and then stop', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.isLoading()).toBe(true);
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([]);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.isLoading()).toBe(false);
+  });
+
+  it('should populate records after fetch', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const records: BallastRecord[] = [
+      {
+        id: 1,
+        lesserValue: -10,
+        upperValue: 20,
+        emailAddress: 'test@example.com',
+        recordedAt: '2026-07-30T12:00:00Z',
+      },
+    ];
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush(records);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.records()).toEqual(records);
+    expect(fixture.componentInstance.hasData()).toBe(true);
+  });
+
+  it('should show empty state when no records', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([]);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.hasData()).toBe(false);
+  });
+
+  it('should set error message on failed fetch', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush('Server Error', { status: 500, statusText: 'Internal Server Error' });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.errorMessage()).toContain('Http failure response');
+  });
+
+  it('should open create dialog', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    httpMock.expectOne('/api/ballast').flush([]);
+    fixture.detectChanges();
+
+    fixture.componentInstance.openCreate();
+    expect(mockDialog.open).toHaveBeenCalled();
+  });
+
+  it('should open edit dialog', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const record: BallastRecord = {
+      id: 1,
+      lesserValue: -5,
+      upperValue: 10,
+      emailAddress: null,
+      recordedAt: '2026-07-30T00:00:00Z',
+    };
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([record]);
+    fixture.detectChanges();
+
+    fixture.componentInstance.openEdit(record);
+    expect(mockDialog.open).toHaveBeenCalled();
+  });
+});

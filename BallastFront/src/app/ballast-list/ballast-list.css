@@ -1,0 +1,40 @@
+.ballast-card {
+  margin: 1rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+mat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+}
+
+.loading-container,
+.error-container,
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 1rem;
+}
+
+.error-container {
+  color: var(--mat-sys-error);
+}
+
+.ballast-table {
+  width: 100%;
+}
+
+.ballast-table th {
+  font-weight: 500;
+}
+
+.ballast-table td,
+.ballast-table th {
+  padding: 0.75rem 1rem;
+}

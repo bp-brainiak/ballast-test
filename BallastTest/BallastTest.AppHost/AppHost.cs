@@ -16,9 +16,6 @@ var SQL_SCRIPT = $$"""
                     END
                     GO
 
-
-
-
                     USE [BALLLAST-DATABASE]
                     GO
 
@@ -32,7 +29,6 @@ var SQL_SCRIPT = $$"""
                             RecordedAt DATETIMEOFFSET NOT NULL
                         )
                     END
-
 
                     GO
 
@@ -58,6 +54,9 @@ var apiService = builder.AddProject<Projects.BallastTest_ApiService>("apiservice
     .WaitFor(db)
     .WithHttpHealthCheck("/health");
 
-
+var ngApplication = builder.AddNpmApp("angular-material-frontend", "../../BallastFront")
+    .WithHttpEndpoint(env: "PORT", port: 4200)
+    .WithReference(apiService)
+    .WaitFor(apiService);
 
 builder.Build().Run();

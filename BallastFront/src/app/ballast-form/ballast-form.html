@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{ dialogTitle() }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="ballast-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Lesser Value</mat-label>
+      <input matInput type="number" formControlName="lesserValue" required />
+      @if (form.get('lesserValue')?.hasError('lesserThanOrEqualToZero')) {
+        <mat-error>Lesser value must be less than or equal to zero</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Upper Value</mat-label>
+      <input matInput type="number" formControlName="upperValue" required />
+      @if (form.get('upperValue')?.hasError('greaterThanOrEqualToZero')) {
+        <mat-error>Upper value must be greater than or equal to zero</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email Address</mat-label>
+      <input matInput type="email" formControlName="emailAddress" />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="ballast-form"
+    [disabled]="form.invalid"
+  >
+    {{ isEdit() ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,19 @@
+<mat-toolbar color="primary">
+  <span>Ballast Records</span>
+  <span class="spacer"></span>
+  <button
+    mat-icon-button
+    [attr.aria-label]="theme() ? 'Switch to light theme' : 'Switch to dark theme'"
+    (click)="toggleTheme()"
+  >
+    @if (theme()) {
+      <mat-icon>light_mode</mat-icon>
+    } @else {
+      <mat-icon>dark_mode</mat-icon>
+    }
+  </button>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet />
+</main>

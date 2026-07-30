@@ -36,6 +36,21 @@ public static class BallastEndpoints
                 : Results.NotFound(new { error = result.Error });
         });
 
+        group.MapPut("{id:int}", async ([FromRoute] int id, CreateBallastRecordRequest request, ISender sender, CancellationToken ct) =>
+        {
+            var command = new UpdateBallastRecordCommand(
+                id,
+                request.LesserValue,
+                request.UpperValue,
+                request.EmailAddress);
+
+            var result = await sender.Send(command, ct);
+
+            return result.IsSuccess
+                ? Results.NoContent()
+                : Results.BadRequest(new { error = result.Error });
+        });
+
         group.MapGet("", async (ISender sender, CancellationToken ct) =>
         {
             var query = new ListBallastRecordsQuery();
