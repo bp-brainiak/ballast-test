@@ -1,5 +1,16 @@
 <Solution>
+  <Folder Name="/Test/">
+    <Project Path="BallastTest.ApiService.Tests/BallastTest.ApiService.Tests.csproj" />
+    <Project Path="BallastTest.Application.Tests/BallastTest.Application.Tests.csproj" />
+    <Project Path="BallastTest.Domain.Tests/BallastTest.Domain.Tests.csproj" />
+    <Project Path="BallastTest.Infrastructure.Tests/BallastTest.Infrastructure.Tests.csproj" />
+    <Project Path="BallastTest.IntegrationTests/BallastTest.IntegrationTests.csproj" />
+  </Folder>
   <Project Path="BallastTest.ApiService/BallastTest.ApiService.csproj" />
   <Project Path="BallastTest.AppHost/BallastTest.AppHost.csproj" />
+  <Project Path="BallastTest.Application/BallastTest.Application.csproj" />
+  <Project Path="BallastTest.Contracts/BallastTest.Contracts.csproj" />
+  <Project Path="BallastTest.Domain/BallastTest.Domain.csproj" />
+  <Project Path="BallastTest.Infrastructure/BallastTest.Infrastructure.csproj" />
   <Project Path="BallastTest.ServiceDefaults/BallastTest.ServiceDefaults.csproj" />
 </Solution>

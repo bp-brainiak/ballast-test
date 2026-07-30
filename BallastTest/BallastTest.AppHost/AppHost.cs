@@ -9,36 +9,38 @@ var sql = builder.AddSqlServer("sql")
 
 string database_name = "BALLLAST-DATABASE";
 var SQL_SCRIPT = $$"""
-                    
+
                     IF NOT EXISTS (SELECT 1 FROM sys.databases WHERE name = 'BALLLAST-DATABASE')
                     BEGIN
                         EXEC('CREATE DATABASE [BALLLAST-DATABASE]');
                     END
                     GO
-                        
-                    
-                    
-                                        
+
+
+
+
                     USE [BALLLAST-DATABASE]
                     GO
-                    
-                    CREATE TABLE PLAYGROUND (
-                         ID INT PRIMARY KEY IDENTITY (1,1),
-                         LESSER_VALUE INT NOT NULL,
-                         UPPER_VALUE INT NOT NULL,
-                         EMAIL_ADDRESSS NVARCHAR(200),
-                         DATE_RECORDED DATETIME NOT NULL
-                         )
-                    
-                    
+
+                    IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'BallastRecords')
+                    BEGIN
+                        CREATE TABLE BallastRecords (
+                            Id INT PRIMARY KEY IDENTITY(1,1),
+                            LesserValue INT NOT NULL,
+                            UpperValue INT NOT NULL,
+                            ContactEmail NVARCHAR(200) NULL,
+                            RecordedAt DATETIMEOFFSET NOT NULL
+                        )
+                    END
+
+
                     GO
-                    
-                    -- CONSTRAINTS TO BE ENFORCED IN THE DATABASE / JUST FOR FUN
-                    ALTER TABLE PLAYGROUND ADD CONSTRAINT CK_LESSER_ISLESSER  CHECK (LESSER_VALUE >= 0)
-                    ALTER TABLE PLAYGROUND ADD CONSTRAINT CK_UPPER_ISGREATER CHECK (UPPER_VALUE <= 0)
-                    ALTER TABLE PLAYGROUND ADD CONSTRAINT UK_UNIQUE_EMAIL_ADDRESS UNIQUE (EMAIL_ADDRESSS)
-                    ALTER TABLE PLAYGROUND ADD CONSTRAINT DF_DATE_RECORD DEFAULT GETDATE() FOR DATE_RECORDED
-                    
+
+                    -- DOMAIN INVARIANTS ENFORCED AT THE DATABASE LEVEL
+                    ALTER TABLE BallastRecords ADD CONSTRAINT CK_BallastRecords_LesserValue CHECK (LesserValue <= 0)
+                    ALTER TABLE BallastRecords ADD CONSTRAINT CK_BallastRecords_UpperValue CHECK (UpperValue >= 0)
+                    ALTER TABLE BallastRecords ADD CONSTRAINT UQ_BallastRecords_ContactEmail UNIQUE (ContactEmail)
+
                     """;
 
 
@@ -59,6 +61,3 @@ var apiService = builder.AddProject<Projects.BallastTest_ApiService>("apiservice
 
 
 builder.Build().Run();
-
-
-
