@@ -346,6 +346,38 @@ The application includes a **theme toggle** in the top toolbar:
 
 ---
 
+## Use of Generative AI
+
+Generative AI (GenAI) tools were used in the **backend** development to accelerate design, implementation, and quality assurance. The following areas benefited from AI assistance:
+
+### Architecture & Design
+- **Clean Architecture / DDD scaffolding**: The initial project structure, layer separation (`Domain`, `Application`, `Infrastructure`, `ApiService`), and dependency rules were drafted with GenAI guidance to ensure alignment with .NET Aspire and modern backend patterns.
+- **CQRS + MediatR setup**: Command and query handler templates, `IRequest<T>` patterns, and the `Result<T>` monad were generated and refined using AI suggestions.
+
+### Domain Model & Business Logic
+- **Entity design**: The `BallastRecord` aggregate root, `ValueRange`, and `EmailAddress` value objects were drafted with GenAI assistance, including validation rules (`LesserValue <= 0`, `UpperValue >= 0`) and immutability patterns.
+- **Domain events**: The `AggregateRoot` base class and event collection mechanism (published after `SaveChangesAsync`) were prototyped with AI-generated code, then reviewed and adjusted by developers.
+
+### Persistence & Infrastructure
+- **EF Core configuration**: `AppDbContext`, entity configurations (`BallastRecordConfiguration`), and the SQL Server creation script with `CHECK` constraints were generated with GenAI help.
+- **Repository pattern**: The `IBallastRecordRepository` interface and its EF Core implementation were scaffolded using AI tools, ensuring proper abstraction between Domain and Infrastructure layers.
+
+### API Layer
+- **Minimal API endpoints**: The `BallastEndpoints.cs` route definitions and HTTP method mappings (`GET`, `POST`, `PUT`, `DELETE`) were drafted with GenAI, including `Result<T>` response unwrapping.
+- **DTOs / Contracts**: Shared request/response records (`BallastRecordResponse`, `CreateBallastRecordRequest`) were generated to match frontend TypeScript interfaces.
+
+### Testing
+- **Test scaffolding**: xUnit test projects, `CustomWebApplicationFactory` setup, and Moq-based mock configurations were generated with AI assistance.
+- **Test cases**: Unit and integration test scenarios for command handlers, repository logic, and endpoint behavior were drafted using GenAI, then validated and refined by developers.
+
+> **Note**: All AI-generated backend code was reviewed, tested, and validated by human developers before integration into the codebase.
+
+---
+
 ## License
 
-This is a demonstration / test project. Use as a reference for Aspire + Clean Architecture + Angular patterns.
+**(c) 2026 Ulises Ruz Puga Under GPL2**
+
+This project is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License version 2 as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

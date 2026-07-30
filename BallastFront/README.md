@@ -54,6 +54,24 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Use of Generative AI
+
+This project utilized Generative AI (GenAI) tools in the following areas to enhance development efficiency and code quality:
+
+### Code Generation & Scaffolding
+- **Initial project structure and boilerplate**: Angular CLI commands and component scaffolding were supplemented with AI-generated code snippets for custom services, utilities, and interfaces.
+- **Unit tests**: Test cases and mock data for Vitest were drafted with the assistance of GenAI to improve coverage and reduce boilerplate writing time.
+
+### Refactoring & Optimization
+- **Code reviews and suggestions**: AI tools were used to refactor complex logic, simplify conditionals, and apply modern TypeScript/Angular best practices.
+- **Performance hints**: Recommendations for change-detection strategies and lazy-loading patterns were validated through GenAI-assisted analysis.
+
+### Documentation
+- **Inline documentation**: JSDoc/TSDoc comments and complex business-logic explanations were drafted or refined using GenAI.
+- **This README**: Sections of this document (including this one) were generated or enhanced with GenAI assistance.
+
+> **Note**: All AI-generated code was reviewed, tested, and validated by human developers before being merged into the codebase.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
