@@ -60,6 +60,20 @@ public class BallastRecordRepositoryTests : IDisposable
         list.Should().HaveCount(2);
     }
 
+    [Fact]
+    public async Task DeleteAsync_RemovesRecord()
+    {
+        var record = BallastRecord.Create(new ValueRange(-5, 10), null, DateTimeOffset.UtcNow);
+        await _repository.AddAsync(record);
+        await _repository.SaveChangesAsync();
+
+        await _repository.DeleteAsync(record);
+        await _repository.SaveChangesAsync();
+
+        var found = await _repository.GetByIdAsync(record.Id);
+        found.Should().BeNull();
+    }
+
     public void Dispose()
     {
         _context.Database.CloseConnection();

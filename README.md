@@ -30,6 +30,7 @@ BallastTest is a cloud-native application built with **.NET Aspire** and **Angul
 - **Signal-based state management** in Angular.
 - **Angular Material 3** theming with a Cyan & Orange color palette.
 - **Dark mode** with user preference persistence.
+- **Full CRUD operations** (create, read, update, delete) across the stack.
 - **Comprehensive test coverage** on both backend and frontend.
 
 ---
@@ -105,7 +106,7 @@ src/app/
 ├── models/
 │   └── ballast-record.ts     ← TypeScript interface matching backend DTO
 ├── services/
-│   ├── ballast.service.ts     ← HTTP service (GET/POST/PUT)
+│   ├── ballast.service.ts     ← HTTP service (GET/POST/PUT/DELETE)
 │   ├── ballast.service.spec.ts
 │   ├── theme.service.ts       ← Dark-mode state + localStorage persistence
 │   └── theme.service.spec.ts
@@ -120,7 +121,7 @@ src/app/
 | **Lazy Loading** | `loadComponent` in route definitions |
 | **Reactive Forms** | `FormBuilder` with custom validators |
 | **Dependency Injection** | `inject()` function instead of constructor injection |
-| **Material Dialog** | `MatDialog` for create/edit operations |
+| **Material Dialog** | `MatDialog` for create/edit; browser `confirm()` for delete |
 
 ---
 
@@ -178,7 +179,8 @@ BallastTest/
 │   └── Ballast/
 │       ├── Commands/
 │       │   ├── CreateBallastRecord.cs
-│       │   └── UpdateBallastRecord.cs
+│       │   ├── UpdateBallastRecord.cs
+│       │   └── DeleteBallastRecord.cs
 │       ├── Queries/
 │       │   ├── GetBallastRecordById.cs
 │       │   └── ListBallastRecords.cs
@@ -249,6 +251,7 @@ BallastFront/                         ← Angular frontend
 | `GET` | `/ballast/{id}` | Get record by ID |
 | `POST` | `/ballast` | Create new record |
 | `PUT` | `/ballast/{id}` | Update existing record |
+| `DELETE` | `/ballast/{id}` | Delete existing record |
 
 All responses use `BallastRecordResponse` (or `Result<T>` wrapped internally).
 
@@ -320,11 +323,11 @@ npx vitest run
 |-----------|-------|----------|
 | `app.spec.ts` | 1 | App placeholder |
 | `theme.service.spec.ts` | 6 | System preference, localStorage, toggle, DOM class |
-| `ballast.service.spec.ts` | 5 | GET, POST, PUT via mocked HTTP client |
+| `ballast.service.spec.ts` | 6 | GET, POST, PUT, DELETE via mocked HTTP client |
 | `ballast-form.spec.ts` | 10 | Create/edit mode, validators, submit, cancel |
-| `ballast-list.spec.ts` | 7 | Loading, fetch, empty/error states, dialogs |
+| `ballast-list.spec.ts` | 10 | Loading, fetch, empty/error states, dialogs, delete with confirm |
 
-**Total: 29 passing tests.**
+**Total: 33 passing tests.**
 
 Test infrastructure:
 - `vitest.config.ts` — Vitest + jsdom environment.

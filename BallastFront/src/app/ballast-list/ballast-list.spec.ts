@@ -131,4 +131,86 @@ describe('BallastList', () => {
     fixture.componentInstance.openEdit(record);
     expect(mockDialog.open).toHaveBeenCalled();
   });
+
+  it('should delete record when confirmed', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const record: BallastRecord = {
+      id: 1,
+      lesserValue: -5,
+      upperValue: 10,
+      emailAddress: null,
+      recordedAt: '2026-07-30T00:00:00Z',
+    };
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([record]);
+    fixture.detectChanges();
+
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+    fixture.componentInstance.deleteRecord(record);
+
+    const deleteReq = httpMock.expectOne('/api/ballast/1');
+    expect(deleteReq.request.method).toBe('DELETE');
+    deleteReq.flush(null);
+    fixture.detectChanges();
+
+    const refreshReq = httpMock.expectOne('/api/ballast');
+    refreshReq.flush([]);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.hasData()).toBe(false);
+  });
+
+  it('should not delete record when cancelled', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const record: BallastRecord = {
+      id: 1,
+      lesserValue: -5,
+      upperValue: 10,
+      emailAddress: null,
+      recordedAt: '2026-07-30T00:00:00Z',
+    };
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([record]);
+    fixture.detectChanges();
+
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    fixture.componentInstance.deleteRecord(record);
+
+    httpMock.expectNone('/api/ballast/1');
+  });
+
+  it('should set error message on failed delete', () => {
+    const fixture = TestBed.createComponent(BallastList);
+    fixture.detectChanges();
+
+    const record: BallastRecord = {
+      id: 1,
+      lesserValue: -5,
+      upperValue: 10,
+      emailAddress: null,
+      recordedAt: '2026-07-30T00:00:00Z',
+    };
+
+    const req = httpMock.expectOne('/api/ballast');
+    req.flush([record]);
+    fixture.detectChanges();
+
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+    fixture.componentInstance.deleteRecord(record);
+
+    const deleteReq = httpMock.expectOne('/api/ballast/1');
+    deleteReq.flush('Server Error', { status: 500, statusText: 'Internal Server Error' });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.errorMessage()).toContain('Http failure response');
+  });
 });

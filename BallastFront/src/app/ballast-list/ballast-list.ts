@@ -98,4 +98,15 @@ export class BallastList {
       });
     });
   }
+
+  protected deleteRecord(record: BallastRecord): void {
+    if (!confirm(`Are you sure you want to delete record ${record.id}?`)) {
+      return;
+    }
+
+    this.ballastService.delete(record.id).subscribe({
+      next: () => this.loadRecords(),
+      error: (err) => this.errorMessage.set(err?.message ?? 'Failed to delete record.'),
+    });
+  }
 }

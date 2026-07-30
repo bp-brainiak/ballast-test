@@ -138,4 +138,21 @@ public class BallastRecordIntegrationTests : IClassFixture<CustomWebApplicationF
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
+
+    [Fact]
+    public async Task DeleteBallastRecord_RemovesRecord()
+    {
+        var request = new CreateBallastRecordRequest(-5, 5, "delete@test.com");
+        var content = new StringContent(JsonSerializer.Serialize(request), Encoding.UTF8, "application/json");
+
+        var postResponse = await _client.PostAsync("/ballast", content);
+        postResponse.StatusCode.Should().Be(HttpStatusCode.Created);
+        var id = await postResponse.Content.ReadFromJsonAsync<int>();
+
+        var deleteResponse = await _client.DeleteAsync($"/ballast/{id}");
+        deleteResponse.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        var getResponse = await _client.GetAsync($"/ballast/{id}");
+        getResponse.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
 }

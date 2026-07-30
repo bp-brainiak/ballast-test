@@ -111,6 +111,27 @@ public class BallastEndpointsTests : IClassFixture<WebApplicationFactory<Program
         list.Should().NotBeNull();
     }
 
+    [Fact]
+    public async Task DeleteBallast_Existing_Returns204()
+    {
+        var seedRequest = new CreateBallastRecordRequest(-1, 1, null);
+        var seedContent = new StringContent(JsonSerializer.Serialize(seedRequest), Encoding.UTF8, "application/json");
+        var seedResponse = await _client.PostAsync("/ballast", seedContent);
+        var id = await seedResponse.Content.ReadFromJsonAsync<int>();
+
+        var response = await _client.DeleteAsync($"/ballast/{id}");
+
+        response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+    }
+
+    [Fact]
+    public async Task DeleteBallast_NonExisting_Returns404()
+    {
+        var response = await _client.DeleteAsync("/ballast/99999");
+
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
     public void Dispose()
     {
         _connection.Close();

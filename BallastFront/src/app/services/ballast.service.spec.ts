@@ -99,4 +99,15 @@ describe('BallastService', () => {
 
     expect(completed).toBe(true);
   });
+
+  it('should delete a record via DELETE', () => {
+    let completed = false;
+    service.delete(1).subscribe(() => (completed = true));
+
+    const req = httpMock.expectOne('/api/ballast/1');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null);
+
+    expect(completed).toBe(true);
+  });
 });

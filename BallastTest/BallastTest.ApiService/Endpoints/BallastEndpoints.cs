@@ -58,6 +58,16 @@ public static class BallastEndpoints
             return Results.Ok(result);
         });
 
+        group.MapDelete("{id:int}", async ([FromRoute] int id, ISender sender, CancellationToken ct) =>
+        {
+            var command = new DeleteBallastRecordCommand(id);
+            var result = await sender.Send(command, ct);
+
+            return result.IsSuccess
+                ? Results.NoContent()
+                : Results.NotFound(new { error = result.Error });
+        });
+
         return app;
     }
 }

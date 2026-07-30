@@ -14,6 +14,12 @@ public sealed class BallastRecordRepository(AppDbContext context) : IBallastReco
     public async Task AddAsync(BallastRecord record, CancellationToken ct = default)
         => await context.BallastRecords.AddAsync(record, ct);
 
+    public Task DeleteAsync(BallastRecord record, CancellationToken ct = default)
+    {
+        context.BallastRecords.Remove(record);
+        return Task.CompletedTask;
+    }
+
     public Task SaveChangesAsync(CancellationToken ct = default)
         => context.SaveChangesAsync(ct);
 }
